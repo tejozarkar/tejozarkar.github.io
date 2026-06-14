@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tej Home Gym</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0d0f12;--bg2:#13161b;--bg3:#1a1e25;--bg4:#21262f;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --tp:#f0f2f5;--ts:#8a9ab5;--tm:#4f5f75;
+  --accent:#4f8ef7;--adim:rgba(79,142,247,0.13);
+  --green:#3ecf8e;--gdim:rgba(62,207,142,0.13);
+  --amber:#f5a623;--amdim:rgba(245,166,35,0.13);
+  --coral:#f76f6f;--cdim:rgba(247,111,111,0.13);
+  --purple:#a78bfa;--pdim:rgba(167,139,250,0.13);
+  --teal:#38bdf8;--tdim:rgba(56,189,248,0.13);
+  --fd:'Space Grotesk',sans-serif;--fb:'Inter',sans-serif;
+  --r:10px;--rl:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tp);font-family:var(--fb);font-size:14px;line-height:1.6;min-height:100vh;padding-bottom:80px}
+
+.hdr{background:var(--bg2);border-bottom:1px solid var(--border);padding:20px 16px 18px}
+.hdr-inner{max-width:920px;margin:0 auto}
+.hdr-eyebrow{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.hdr-title{font-family:var(--fd);font-size:24px;font-weight:700;line-height:1.2}
+.hdr-sub{margin-top:5px;font-size:12px;color:var(--ts);line-height:1.5}
+.hdr-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.stat{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:10px 14px;text-align:center;flex:1;min-width:68px}
+.stat-v{font-family:var(--fd);font-size:17px;font-weight:700;display:block}
+.stat-l{font-size:10px;color:var(--tm);text-transform:uppercase;letter-spacing:.06em;margin-top:1px;display:block}
+
+.wrap{max-width:920px;margin:0 auto;padding:24px 16px;display:grid;grid-template-columns:204px 1fr;gap:24px;align-items:start}
+.sidebar{position:sticky;top:20px}
+.tab-bar{display:flex;flex-direction:column;gap:3px}
+.tab-btn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1px solid transparent;border-radius:var(--r);background:transparent;color:var(--ts);font-family:var(--fb);font-size:13px;font-weight:500;cursor:pointer;text-align:left;transition:all .15s}
+.tab-btn:hover{background:var(--bg3);color:var(--tp)}
+.tab-btn.active{background:var(--adim);border-color:var(--accent);color:var(--accent)}
+.tab-dot{width:7px;height:7px;border-radius:50%;background:var(--tm);flex-shrink:0}
+.tab-btn.active .tab-dot{background:var(--accent)}
+.tab-info{flex:1}
+.tab-name{display:block;font-size:13px;font-weight:600}
+.tab-focus{display:block;font-size:11px;opacity:.7;margin-top:1px}
+.rest-row{display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:12px;color:var(--tm)}
+.rest-dot{width:7px;height:7px;border-radius:50%;background:var(--border2);flex-shrink:0}
+.sec-head{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--tm);padding:4px 4px 6px;margin-top:8px}
+.equip-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:12px;margin-top:4px}
+.equip-item{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:var(--ts);padding:5px 0;border-bottom:1px solid var(--border);line-height:1.4}
+.equip-item:last-child{border-bottom:none}
+.ei-icon{font-size:13px;margin-top:1px;flex-shrink:0}
+
+.panel{display:none}.panel.active{display:block}
+.ph{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:18px 20px;margin-bottom:16px}
+.ph-day{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px}
+.ph-title{font-family:var(--fd);font-size:20px;font-weight:700;margin-bottom:8px}
+.ph-chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.ph-meta{display:flex;gap:6px;flex-wrap:wrap}
+.mpill{display:inline-flex;align-items:center;gap:5px;background:var(--bg4);border:1px solid var(--border);border-radius:99px;padding:4px 10px;font-size:11px;color:var(--ts)}
+.chip{font-size:10px;font-weight:600;padding:2px 9px;border-radius:99px;letter-spacing:.02em}
+
+.warmup{background:var(--amdim);border:1px solid rgba(245,166,35,.2);border-radius:var(--r);padding:11px 14px;margin-bottom:16px;font-size:12px;color:#f5c96e;line-height:1.6;display:flex;gap:9px}
+.warmup strong{color:var(--amber)}
+
+.slbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--tm);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+.slbl::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.ex-list{display:flex;flex-direction:column;gap:10px}
+.ex-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;transition:border-color .15s}
+.ex-card:hover{border-color:var(--border2)}
+.ex-top{padding:14px 16px 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ex-left{flex:1;min-width:0}
+.ex-num{font-size:10px;font-weight:700;color:var(--tm);letter-spacing:.06em;margin-bottom:3px}
+.ex-name{font-family:var(--fd);font-size:15px;font-weight:600;line-height:1.3;margin-bottom:6px}
+.ex-tags{display:flex;gap:4px;flex-wrap:wrap}
+.ex-tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:99px}
+.ex-right{flex-shrink:0;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px;max-width:175px}
+.ex-sets{font-family:var(--fd);font-size:15px;font-weight:700;white-space:nowrap}
+.ex-sets span{font-size:10px;font-weight:400;font-family:var(--fb);color:var(--tm)}
+.load-badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.plate-note{font-size:10px;color:var(--tm);line-height:1.5;text-align:right}
+.ex-bot{border-top:1px solid var(--border);padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ex-bot.one-col{grid-template-columns:1fr}
+.ex-dl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tm);margin-bottom:3px}
+.ex-dv{font-size:12px;color:var(--ts);line-height:1.5}
+.ex-cue{grid-column:1/-1;font-size:12px;color:var(--ts);line-height:1.6;padding-top:10px;border-top:1px solid var(--border);margin-top:2px}
+.ex-cue strong{color:var(--tp)}
+
+.info-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;margin-bottom:12px}
+.info-hdr{background:var(--bg3);border-bottom:1px solid var(--border);padding:12px 16px;font-family:var(--fd);font-size:13px;font-weight:600}
+.info-body{padding:14px 16px;font-size:13px;color:var(--ts);line-height:1.8}
+.info-body strong{color:var(--tp)}
+.w-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;gap:8px}
+.w-row:last-child{border-bottom:none}
+.w-val{font-family:var(--fd);font-weight:600;color:var(--tp);min-width:38px}
+.w-combo{color:var(--tm);flex:1;font-size:11px}
+.w-tag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:99px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.mini-card{background:var(--bg3);border-radius:var(--r);padding:12px 14px;border:1px solid var(--border)}
+.mini-val{font-family:var(--fd);font-size:18px;font-weight:700;margin-bottom:3px}
+.mini-sub{font-size:11px;line-height:1.5}
+.pstep{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.pstep-n{width:20px;height:20px;border-radius:50%;background:var(--adim);border:1px solid var(--accent);color:var(--accent);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.pstep-t{font-size:12.5px;color:var(--ts);line-height:1.6}
+.pstep-t strong{color:var(--tp)}
+.alert-r{background:var(--cdim);border:1px solid rgba(247,111,111,.2);border-radius:var(--r);padding:12px 14px;font-size:12.5px;color:#f7a0a0;line-height:1.7;margin-top:12px}
+.alert-r strong{color:var(--coral)}
+
+.ca{color:var(--accent)}.cg{color:var(--green)}.cam{color:var(--amber)}.cc{color:var(--coral)}.cp{color:var(--purple)}.ct{color:var(--teal)}
+.chip-b{background:var(--adim);color:var(--accent)}
+.chip-g{background:var(--gdim);color:var(--green)}
+.chip-am{background:var(--amdim);color:var(--amber)}
+.chip-c{background:var(--cdim);color:var(--coral)}
+.chip-p{background:var(--pdim);color:var(--purple)}
+.chip-t{background:var(--tdim);color:var(--teal)}
+.chip-mu{background:var(--bg4);color:var(--tm)}
+.lb-b{background:var(--adim);color:var(--accent);border:1px solid rgba(79,142,247,.25)}
+.lb-g{background:var(--gdim);color:var(--green);border:1px solid rgba(62,207,142,.25)}
+.lb-am{background:var(--amdim);color:var(--amber);border:1px solid rgba(245,166,35,.25)}
+.lb-mu{background:var(--bg4);color:var(--ts);border:1px solid var(--border)}
+.wt-max{background:var(--cdim);color:var(--coral)}.wt-hi{background:var(--amdim);color:var(--amber)}
+.wt-mid{background:var(--adim);color:var(--accent)}.wt-lo{background:var(--gdim);color:var(--green)}
+
+.mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);z-index:100;padding:6px 4px env(safe-area-inset-bottom,8px)}
+.mob-nav-inner{display:flex;justify-content:space-around}
+.mnb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:none;background:transparent;color:var(--tm);font-family:var(--fb);font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;flex:1;border-radius:var(--r);transition:all .15s;-webkit-tap-highlight-color:transparent}
+.mnb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mnb.active{color:var(--accent);background:var(--adim)}
+
+@media(max-width:700px){
+  body{padding-bottom:86px}
+  .wrap{grid-template-columns:1fr;padding:14px 12px;gap:0}
+  .sidebar{display:none}
+  .mob-nav{display:block}
+  .hdr{padding:16px 12px 14px}
+  .hdr-title{font-size:20px}
+  .stat{min-width:58px;padding:8px 10px}
+  .stat-v{font-size:15px}
+  .ph{padding:14px 14px}
+  .ph-title{font-size:18px}
+  .ex-top{flex-direction:column;gap:8px}
+  .ex-right{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;text-align:left;max-width:none}
+  .plate-note{text-align:left}
+  .ex-bot{grid-template-columns:1fr}
+  .ex-cue{grid-column:1}
+  .two-col{grid-template-columns:1fr}
+}
+@media(min-width:701px){.mob-nav{display:none}}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+<div class="hdr-inner">
+  <div class="hdr-eyebrow">Home Gym &middot; 4-Day Program</div>
+  <div class="hdr-title">Build Muscle From Home</div>
+  <div class="hdr-sub">Upper / Lower split &middot; Mon Tue Thu Fri &middot; ~38 min per session<br>70 kg &middot; 5.5 ft &middot; Intermediate beginner</div>
+  <div class="hdr-stats">
+    <div class="stat"><span class="stat-v ca">4</span><span class="stat-l">Days/wk</span></div>
+    <div class="stat"><span class="stat-v cg">~38</span><span class="stat-l">Min</span></div>
+    <div class="stat"><span class="stat-v cam">8 kg</span><span class="stat-l">Max DB</span></div>
+    <div class="stat"><span class="stat-v cp">20 kg</span><span class="stat-l">Max Bar</span></div>
+  </div>
+</div>
+</header>
+
+<div class="wrap">
+<aside class="sidebar">
+  <div class="tab-bar">
+    <div class="sec-head">Training days</div>
+    <button class="tab-btn active" onclick="go('mon',0)"><span class="tab-dot"></span><span class="tab-info"><span class="tab-name">Monday</span><span class="tab-focus">Upper A &middot; Push</span></span></button>
+    <button class="tab-btn" onclick="go('tue',1)"><span class="tab-dot"></span><span class="tab-info"><span class="tab-name">Tuesday</span><span class="tab-focus">Lower A &middot; Quads</span></span></button>
+    <div class="rest-row"><span class="rest-dot"></span>Wednesday &middot; Rest</div>
+    <button class="tab-btn" onclick="go('thu',2)"><span class="tab-dot"></span><span class="tab-info"><span class="tab-name">Thursday</span><span class="tab-focus">Upper B &middot; Pull</span></span></button>
+    <button class="tab-btn" onclick="go('fri',3)"><span class="tab-dot"></span><span class="tab-info"><span class="tab-name">Friday</span><span class="tab-focus">Lower B &middot; Glutes</span></span></button>
+    <div class="rest-row"><span class="rest-dot"></span>Sat &middot; Rest / Walk</div>
+    <div class="rest-row"><span class="rest-dot"></span>Sunday &middot; Full rest</div>
+    <div class="sec-head" style="margin-top:6px">Reference</div>
+    <button class="tab-btn" onclick="go('ref',4)"><span class="tab-dot"></span><span class="tab-info"><span class="tab-name">Weight Reference</span><span class="tab-focus">All valid loads</span></span></button>
+    <button class="tab-btn" onclick="go('prog',5)"><span class="tab-dot"></span><span class="tab-info"><span class="tab-name">Progression Guide</span><span class="tab-focus">How to get stronger</span></span></button>
+  </div>
+  <div class="sec-head" style="margin-top:12px">Your equipment</div>
+  <div class="equip-box">
+    <div class="equip-item"><span class="ei-icon">&#127947;</span>2&times; Adjustable DB (1.3 kg bare each)</div>
+    <div class="equip-item"><span class="ei-icon">&#126;</span>1&times; Adjustable curl bar</div>
+    <div class="equip-item"><span class="ei-icon">&#9679;</span>Plates: 2&times;1 kg &middot; 2&times;2 kg &middot; 2&times;3 kg &middot; 2&times;5 kg</div>
+    <div class="equip-item"><span class="ei-icon">&#128279;</span>Standard resistance band</div>
+    <div class="equip-item"><span class="ei-icon">&#9881;</span>Ab roller wheel</div>
+    <div class="equip-item"><span class="ei-icon">&#128683;</span>Pull-up bar (avoid for now)</div>
+  </div>
+</aside>
+
+<div class="content">
+
+<!-- MON -->
+<div class="panel active" id="p-mon">
+  <div class="ph">
+    <div class="ph-day ca">Monday</div>
+    <div class="ph-title">Upper A &mdash; Push</div>
+    <div class="ph-chips">
+      <span class="chip chip-b">Chest</span><span class="chip chip-am">Shoulders</span><span class="chip chip-p">Triceps</span><span class="chip chip-mu">Core</span>
+    </div>
+    <div class="ph-meta">
+      <span class="mpill">&#9201; ~38 min</span><span class="mpill">7 exercises</span><span class="mpill">Rest 60&ndash;75 sec</span>
+    </div>
+  </div>
+  <div class="warmup"><span>&#128293;</span><span><strong>Warm-up (3 min):</strong> 20&times; arm circles fwd + back &rarr; 15&times; band pull-aparts &rarr; 10&times; shoulder rotations each arm. Cold pressing with a loaded bar is how shoulder injuries start.</span></div>
+
+  <div class="slbl">Main lifts</div>
+  <div class="ex-list">
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">01 &middot; CURL BAR</div>
+          <div class="ex-name">Floor Press</div>
+          <div class="ex-tags"><span class="ex-tag chip-b">Chest</span><span class="ex-tag chip-p">Triceps</span><span class="ex-tag chip-am">Front Delts</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">4 &times; 10&ndash;12 <span>reps</span></div>
+          <div class="load-badge lb-b">Curl bar @ 14 kg</div>
+          <div class="plate-note">2 kg + 5 kg each side of bar<br>(14 kg plates total)</div>
+        </div>
+      </div>
+      <div class="ex-bot">
+        <div><div class="ex-dl">How to do it</div><div class="ex-dv">Shoulder-width grip. Lie flat on floor. Elbows at 45&deg; &mdash; not flared wide. Lower until triceps touch floor, pause 1 sec, press up.</div></div>
+        <div><div class="ex-dl">Week 1 tip</div><div class="ex-dv">If 16 kg feels too heavy, use 12 kg (1+2+3 per side). Build by 2 kg increments each week you hit all reps cleanly.</div></div>
+        <div class="ex-cue"><strong>Key cue:</strong> The floor limits range of motion &mdash; this is a feature, not a limitation. It protects the shoulder at the bottom and removes the need for a bench. The 1-sec pause eliminates momentum and keeps the chest working the entire rep. Do skull crushers immediately after while already lying down.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">02 &middot; CURL BAR</div>
+          <div class="ex-name">Skull Crusher</div>
+          <div class="ex-tags"><span class="ex-tag chip-p">Triceps &mdash; all 3 heads</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 12 <span>reps</span></div>
+          <div class="load-badge lb-b">Curl bar @ 8 kg</div>
+          <div class="plate-note">1 kg + 3 kg each side</div>
+        </div>
+      </div>
+      <div class="ex-bot">
+        <div><div class="ex-dl">Position</div><div class="ex-dv">Still lying on floor from floor press. Hold bar with narrow grip above forehead. Upper arms stay vertical &mdash; only forearms move.</div></div>
+        <div><div class="ex-dl">Movement</div><div class="ex-dv">Bend elbows, lower bar toward forehead, extend back up fully. Elbows stay in &mdash; do not flare. Control the descent completely.</div></div>
+        <div class="ex-cue"><strong>Key cue:</strong> Upper arms must be stationary &mdash; if they rock, the triceps are not doing the work. Start at 8 kg to master this. Hits all three tricep heads far better than kickbacks. The transition from floor press to skull crushers takes 10 seconds &mdash; no setup change needed.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">03 &middot; CURL BAR</div>
+          <div class="ex-name">Seated Overhead Press</div>
+          <div class="ex-tags"><span class="ex-tag chip-am">Shoulders</span><span class="ex-tag chip-p">Triceps</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 10&ndash;12 <span>reps</span></div>
+          <div class="load-badge lb-am">Curl bar @ 12 kg</div>
+          <div class="plate-note">1 kg + 2 kg + 3 kg each side</div>
+        </div>
+      </div>
+      <div class="ex-bot">
+        <div><div class="ex-dl">Position</div><div class="ex-dv">Sit on a chair. Bar at chin height. Elbows slightly forward of the body &mdash; not directly to the sides.</div></div>
+        <div><div class="ex-dl">Movement</div><div class="ex-dv">Press straight up, lock out at top, lower with full control. Brace core before every single rep &mdash; treat it like a plank under load.</div></div>
+        <div class="ex-cue"><strong>Key cue:</strong> Seated removes leg drive and back lean, keeping shoulders doing all the work. A loose core under a bar overhead is how lower-back problems begin. Hard brace = safe spine.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">04 &middot; 2 DUMBBELLS (equal weight)</div>
+          <div class="ex-name">Lateral Raise</div>
+          <div class="ex-tags"><span class="ex-tag chip-am">Side Delts</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 15 <span>reps</span></div>
+          <div class="load-badge lb-g">2 DBs @ 3 kg each</div>
+          <div class="plate-note">DB1: 3 kg plate each side<br>DB2: 2 kg + 1 kg each side<br>Both = 3 kg &#10003;</div>
+        </div>
+      </div>
+      <div class="ex-bot">
+        <div><div class="ex-dl">Movement</div><div class="ex-dv">Slight elbow bend. Raise to shoulder height only. 2 sec up, 3 sec down. The slow lowering is where the side delt is built.</div></div>
+        <div><div class="ex-dl">Why 3 kg is right</div><div class="ex-dv">Side delts are a small isolated muscle. Heavier weight recruits traps instead &mdash; defeats the purpose. Slow tempo IS the load.</div></div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">05 &middot; CURL BAR</div>
+          <div class="ex-name">Bicep Curl</div>
+          <div class="ex-tags"><span class="ex-tag chip-p">Biceps</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">2 &times; 12 <span>reps</span></div>
+          <div class="load-badge lb-b">Curl bar @ 10 kg</div>
+          <div class="plate-note">2 kg + 3 kg each side<br>2 sets here + 3 on Thu = 5 sets/wk total</div>
+        </div>
+      </div>
+      <div class="ex-bot one-col">
+        <div><div class="ex-dl">Movement</div><div class="ex-dv">Elbows pinned to sides &mdash; they do not move. Curl fully, lower in 3 sec. No body swing. Biceps recover fast &mdash; splitting volume across both upper days maximises weekly stimulus.</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="slbl">Posture + core finisher</div>
+  <div class="ex-list">
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">06 &middot; RESISTANCE BAND</div>
+          <div class="ex-name">Band Pull-Apart</div>
+          <div class="ex-tags"><span class="ex-tag chip-t">Rear Delts</span><span class="ex-tag chip-g">Upper Back</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">2 &times; 15 <span>reps</span></div>
+          <div class="load-badge lb-mu">Resistance band</div>
+        </div>
+      </div>
+      <div class="ex-bot one-col">
+        <div><div class="ex-dl">Why it must be here</div><div class="ex-dv">Every push session creates forward shoulder rounding. This directly counteracts that. Hold band at chest width, pull apart to a T shape, squeeze shoulder blades hard at the end. Non-negotiable after every push day.</div></div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">07 &middot; AB ROLLER</div>
+          <div class="ex-name">Ab Wheel Rollout</div>
+          <div class="ex-tags"><span class="ex-tag chip-mu">Core &mdash; Anti-extension</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 6&ndash;10 <span>reps</span></div>
+          <div class="load-badge lb-mu">Bodyweight &middot; From knees</div>
+        </div>
+      </div>
+      <div class="ex-bot one-col">
+        <div><div class="ex-dl">Form + progression</div><div class="ex-dv">Kneel on floor, wheel under shoulders. Core braced hard. Roll forward only as far as you can return without lower back sagging. Stop immediately if back arches. Add exactly 1 rep per week. Week 1 = 6 reps. Week 5 = 10 reps. Never rush range.</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TUE -->
+<div class="panel" id="p-tue">
+  <div class="ph">
+    <div class="ph-day cg">Tuesday</div>
+    <div class="ph-title">Lower A &mdash; Quad Focus</div>
+    <div class="ph-chips">
+      <span class="chip chip-g">Quads</span><span class="chip chip-c">Glutes</span><span class="chip chip-t">Hamstrings</span><span class="chip chip-mu">Core</span>
+    </div>
+    <div class="ph-meta">
+      <span class="mpill">&#9201; ~38 min</span><span class="mpill">6 exercises</span><span class="mpill">Rest 75&ndash;90 sec</span>
+    </div>
+  </div>
+  <div class="warmup"><span>&#128293;</span><span><strong>Warm-up (3 min):</strong> 20&times; bodyweight squats &rarr; 10&times; hip circles each leg &rarr; 10&times; bodyweight hip hinges (no weight, practice the RDL pattern). Legs need more warm-up than upper body.</span></div>
+
+  <div class="slbl">Main lifts</div>
+  <div class="ex-list">
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">01 &middot; SINGLE DB &mdash; both hands on one dumbbell</div>
+          <div class="ex-name">Goblet Squat</div>
+          <div class="ex-tags"><span class="ex-tag chip-g">Quads</span><span class="ex-tag chip-c">Glutes</span><span class="ex-tag chip-mu">Core</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">4 &times; 10&ndash;12 <span>reps</span></div>
+          <div class="load-badge lb-g">1 DB @ 8 kg</div>
+          <div class="plate-note">3 kg + 5 kg each side of ONE DB<br>Cup top plate with both hands at chest<br>Second DB stays in the bag</div>
+        </div>
+      </div>
+      <div class="ex-bot">
+        <div><div class="ex-dl">Hold</div><div class="ex-dv">Both hands cup the top plate of the single 8 kg DB at chest. Elbows point down. This is one dumbbell held by two hands &mdash; never two DBs.</div></div>
+        <div><div class="ex-dl">Movement</div><div class="ex-dv">Feet shoulder-width, toes slightly out. Squat deep &mdash; below parallel if mobility allows. Chest stays tall. Drive heels into floor to stand. Knees track over toes &mdash; don&apos;t cave inward.</div></div>
+        <div class="ex-cue"><strong>Key cue:</strong> The goblet hold forces an upright torso &mdash; optimal quad loading position. Push your knees outward in the direction your toes point on every single rep. This is the primary quad builder in the entire program. 4 sets is not too much here.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">02 &middot; SINGLE DB &mdash; both hands on one dumbbell</div>
+          <div class="ex-name">Romanian Deadlift (RDL)</div>
+          <div class="ex-tags"><span class="ex-tag chip-c">Glutes</span><span class="ex-tag chip-t">Hamstrings</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 10 <span>reps</span></div>
+          <div class="load-badge lb-g">1 DB @ 8 kg</div>
+          <div class="plate-note">3 kg + 5 kg each side of ONE DB<br>Both hands grip handle in front of thighs<br>Same DB as goblet squat &mdash; no reload needed</div>
+        </div>
+      </div>
+      <div class="ex-bot">
+        <div><div class="ex-dl">Hold</div><div class="ex-dv">Both hands grip the handle of the single 8 kg DB. It hangs in front of your thighs. This is one dumbbell held by two hands. Soft knee bend throughout &mdash; this is a hip hinge, not a squat.</div></div>
+        <div><div class="ex-dl">Movement</div><div class="ex-dv">Push hips backward, lower DB along shins keeping it close to body. Stop when you feel a strong hamstring stretch (roughly mid-shin). Drive hips forward forcefully to return. Back stays flat &mdash; no rounding at all.</div></div>
+        <div class="ex-cue"><strong>Key cue:</strong> Think &ldquo;hips back&rdquo; not &ldquo;bend over.&rdquo; If your back rounds, your hamstrings are too tight for that range &mdash; shorten the range of motion and work on flexibility over weeks. Same DB as goblet squat above, no re-loading between these two exercises.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">03 &middot; 2 DUMBBELLS (equal weight)</div>
+          <div class="ex-name">Reverse Lunge</div>
+          <div class="ex-tags"><span class="ex-tag chip-g">Quads</span><span class="ex-tag chip-c">Glutes</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 10 each leg <span>reps</span></div>
+          <div class="load-badge lb-g">2 DBs @ 3 kg each</div>
+          <div class="plate-note">DB1: 3 kg plate each side<br>DB2: 2 kg + 1 kg each side<br>Both = 3 kg &middot; Hold at sides &#10003;</div>
+        </div>
+      </div>
+      <div class="ex-bot">
+        <div><div class="ex-dl">Why reverse lunge</div><div class="ex-dv">Reverse lunge puts far less shear force on the knee than a forward lunge. Safer starting point while still loading quads and glutes equally.</div></div>
+        <div><div class="ex-dl">Movement</div><div class="ex-dv">Step one foot straight back. Lower rear knee toward floor. Front shin stays vertical. Push through front heel to return. All 10 reps on one leg, then switch &mdash; do not alternate feet.</div></div>
+        <div class="ex-cue"><strong>Key cue:</strong> 3 kg per hand is light &mdash; compensate with a 3-second controlled descent on every rep. Time under tension substitutes for load when load options are limited. Completing all reps on one leg before switching forces each leg to fatigue properly.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">04 &middot; SINGLE DB &mdash; both hands on one dumbbell</div>
+          <div class="ex-name">Step-Up</div>
+          <div class="ex-tags"><span class="ex-tag chip-g">Quads</span><span class="ex-tag chip-c">Glutes</span><span class="ex-tag chip-mu">Balance</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 10 each leg <span>reps</span></div>
+          <div class="load-badge lb-g">1 DB @ 6 kg (goblet)</div>
+          <div class="plate-note">1 kg + 5 kg each side of ONE DB<br>Hold at chest with both hands</div>
+        </div>
+      </div>
+      <div class="ex-bot">
+        <div><div class="ex-dl">Setup</div><div class="ex-dv">Use a sturdy chair or bed edge (roughly knee height). Hold 6 kg DB at chest in goblet grip &mdash; both hands. Step up with one foot fully on the surface.</div></div>
+        <div><div class="ex-dl">Movement</div><div class="ex-dv">Drive through the heel of the raised foot to stand fully on the surface. Step back down under control. Do not push off with the trailing foot on the floor &mdash; the raised leg does all the work.</div></div>
+        <div class="ex-cue"><strong>Key cue:</strong> This replaces sumo squat which duplicated goblet squat stimulus. Step-up forces each leg to work independently and adds balance demand that transfers to real-world strength. If 6 kg feels easy by week 3, move to 8 kg.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="slbl">Core + glute finisher</div>
+  <div class="ex-list">
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">05 &middot; BODYWEIGHT</div>
+          <div class="ex-name">Forearm Plank</div>
+          <div class="ex-tags"><span class="ex-tag chip-mu">Core &middot; Stability</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 30&ndash;45 <span>sec</span></div>
+          <div class="load-badge lb-mu">Bodyweight</div>
+        </div>
+      </div>
+      <div class="ex-bot one-col">
+        <div><div class="ex-dl">Form</div><div class="ex-dv">Forearms on floor. Hips in a straight line from head to heel &mdash; no pike, no sag. Squeeze glutes and abs simultaneously. Breathe steadily &mdash; most people quit early from held breath, not a weak core.</div></div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">06 &middot; SINGLE DB on hips</div>
+          <div class="ex-name">Glute Bridge</div>
+          <div class="ex-tags"><span class="ex-tag chip-c">Glutes</span><span class="ex-tag chip-t">Hamstrings</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 15 <span>reps</span></div>
+          <div class="load-badge lb-g">1 DB @ 8 kg on hips</div>
+          <div class="plate-note">3 kg + 5 kg each side of ONE DB<br>Rested at hip crease<br>Held in place with both hands</div>
+        </div>
+      </div>
+      <div class="ex-bot">
+        <div><div class="ex-dl">Setup</div><div class="ex-dv">Lie on back. Knees bent, feet flat. Rest the single 8 kg DB across your hip crease &mdash; hold it with both hands so it does not roll. This is one DB, both hands hold it.</div></div>
+        <div><div class="ex-dl">Movement</div><div class="ex-dv">Drive hips straight up. Squeeze glutes maximally at top, hold 1 full second. Lower slowly. Do not let hips touch the floor between reps.</div></div>
+        <div class="ex-cue"><strong>Key cue:</strong> Push through heels, not toes &mdash; this is the single cue that shifts load from quads to glutes. If you feel it mostly in your quads, move your feet slightly further from your body until the glutes take over.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- THU -->
+<div class="panel" id="p-thu">
+  <div class="ph">
+    <div class="ph-day cp">Thursday</div>
+    <div class="ph-title">Upper B &mdash; Pull</div>
+    <div class="ph-chips">
+      <span class="chip chip-g">Back</span><span class="chip chip-p">Biceps</span><span class="chip chip-t">Rear Delts</span><span class="chip chip-am">Traps</span><span class="chip chip-mu">Core</span>
+    </div>
+    <div class="ph-meta">
+      <span class="mpill">&#9201; ~38 min</span><span class="mpill">6 exercises</span><span class="mpill">Rest 60&ndash;75 sec</span>
+    </div>
+  </div>
+  <div class="warmup"><span>&#128293;</span><span><strong>Warm-up (3 min):</strong> 15&times; band pull-aparts &rarr; 10&times; shoulder rotations each arm &rarr; 10&times; cat-cow on the floor. Get shoulder blades moving before any rowing movement.</span></div>
+
+  <div class="slbl">Main lifts</div>
+  <div class="ex-list">
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">01 &middot; SINGLE DB &mdash; one arm at a time</div>
+          <div class="ex-name">Single-Arm Bent-Over Row</div>
+          <div class="ex-tags"><span class="ex-tag chip-g">Lats</span><span class="ex-tag chip-g">Mid Back</span><span class="ex-tag chip-p">Biceps</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">4 &times; 10&ndash;12 <span>each arm</span></div>
+          <div class="load-badge lb-b">1 DB @ 8 kg</div>
+          <div class="plate-note">3 kg + 5 kg each side of ONE DB<br>Hold in working hand only<br>Free hand on wall for support</div>
+        </div>
+      </div>
+      <div class="ex-bot">
+        <div><div class="ex-dl">Setup</div><div class="ex-dv">Brace free hand flat on wall or chair back. Hinge torso forward 45&deg;. Back flat. Hold 8 kg DB in working hand only. After all reps on right arm &mdash; reload the same DB in left hand.</div></div>
+        <div><div class="ex-dl">Movement</div><div class="ex-dv">Pull DB toward lower rib, elbow close to body. Squeeze back hard at top. Lower slowly. Do NOT rotate your torso to get more range &mdash; that removes the back from the movement.</div></div>
+        <div class="ex-cue"><strong>Key cue:</strong> Think &ldquo;elbow to hip pocket&rdquo; not &ldquo;hand to armpit.&rdquo; This keeps the elbow path correct and maximises lat and mid-back involvement. Shoulder stays down and packed &mdash; it should not shrug up toward the ear during the pull.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">02 &middot; CURL BAR</div>
+          <div class="ex-name">Upright Row</div>
+          <div class="ex-tags"><span class="ex-tag chip-t">Rear Delts</span><span class="ex-tag chip-am">Traps</span><span class="ex-tag chip-p">Biceps</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 12 <span>reps</span></div>
+          <div class="load-badge lb-b">Curl bar @ 10 kg</div>
+          <div class="plate-note">2 kg + 3 kg each side</div>
+        </div>
+      </div>
+      <div class="ex-bot">
+        <div><div class="ex-dl">Grip</div><div class="ex-dv">Overhand grip, hands exactly shoulder-width. Narrower than this strains wrists. Bar hangs at thigh level at start.</div></div>
+        <div><div class="ex-dl">Movement</div><div class="ex-dv">Pull bar straight up toward chin, elbows always higher than wrists. Stop when bar reaches upper chest. Lower slowly. This is a vertical pull &mdash; the upper back exercise this program was missing.</div></div>
+        <div class="ex-cue"><strong>Key cue:</strong> This replaces the curl bar bent-over row which duplicated the single-arm row pattern. Upright row hits traps and rear delts from a completely different angle &mdash; vertical pull vs horizontal pull. Shoulder-width grip is non-negotiable for rotator cuff safety.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">03 &middot; CURL BAR</div>
+          <div class="ex-name">Bicep Curl</div>
+          <div class="ex-tags"><span class="ex-tag chip-p">Biceps</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 10&ndash;12 <span>reps</span></div>
+          <div class="load-badge lb-b">Curl bar @ 12 kg</div>
+          <div class="plate-note">1 kg + 2 kg + 3 kg each side</div>
+        </div>
+      </div>
+      <div class="ex-bot one-col">
+        <div><div class="ex-dl">Movement</div><div class="ex-dv">Elbows pinned to sides. Curl fully to chin, lower in 3 sec. Zero body swing. Combined with Monday&apos;s 2 sets = 5 sets per week total &mdash; the right amount for bicep hypertrophy without overdoing it.</div></div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">04 &middot; CURL BAR</div>
+          <div class="ex-name">Hammer Curl</div>
+          <div class="ex-tags"><span class="ex-tag chip-p">Biceps</span><span class="ex-tag chip-p">Brachialis</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 12 <span>reps</span></div>
+          <div class="load-badge lb-b">Curl bar @ 8 kg</div>
+          <div class="plate-note">1 kg + 3 kg each side</div>
+        </div>
+      </div>
+      <div class="ex-bot one-col">
+        <div><div class="ex-dl">Why this matters</div><div class="ex-dv">Neutral grip (palms face each other) hits the brachialis &mdash; the muscle underneath the bicep that pushes it up and creates arm thickness. 2 sec up, 3 sec down. Elbows pinned. This is what makes arms look thick, not just peaked.</div></div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">05 &middot; 2 DUMBBELLS (equal weight)</div>
+          <div class="ex-name">Rear Delt Fly</div>
+          <div class="ex-tags"><span class="ex-tag chip-t">Rear Delts</span><span class="ex-tag chip-g">Upper Back</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 15 <span>reps</span></div>
+          <div class="load-badge lb-g">2 DBs @ 3 kg each</div>
+          <div class="plate-note">DB1: 3 kg plate each side<br>DB2: 2 kg + 1 kg each side<br>Both = 3 kg &#10003;</div>
+        </div>
+      </div>
+      <div class="ex-bot">
+        <div><div class="ex-dl">Position</div><div class="ex-dv">Hinge forward as far as possible &mdash; torso at 60&ndash;70&deg; from vertical. Arms hanging, slight elbow bend.</div></div>
+        <div><div class="ex-dl">Movement</div><div class="ex-dv">Raise both arms sideways like wings, leading with elbows. Squeeze shoulder blades at top. Lower slowly. Rear delts are small &mdash; 3 kg per hand is genuinely the right weight.</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="slbl">Core finisher</div>
+  <div class="ex-list">
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">06 &middot; AB ROLLER</div>
+          <div class="ex-name">Ab Wheel Rollout</div>
+          <div class="ex-tags"><span class="ex-tag chip-mu">Core &mdash; Anti-extension</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 6&ndash;10 <span>reps</span></div>
+          <div class="load-badge lb-mu">Bodyweight &middot; From knees</div>
+        </div>
+      </div>
+      <div class="ex-bot one-col">
+        <div><div class="ex-dl">Progress marker</div><div class="ex-dv">Add 1 rep per week. Week 1 = 6, Week 5 = 10, Week 10 = 15. Stop if lower back arches &mdash; shorten the range until your core catches up. By month 3 you will appreciate how hard 15 proper reps from knees actually is.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FRI -->
+<div class="panel" id="p-fri">
+  <div class="ph">
+    <div class="ph-day cc">Friday</div>
+    <div class="ph-title">Lower B &mdash; Glute &amp; Hinge</div>
+    <div class="ph-chips">
+      <span class="chip chip-c">Glutes</span><span class="chip chip-t">Hamstrings</span><span class="chip chip-g">Quads</span><span class="chip chip-g">Calves</span><span class="chip chip-mu">Core</span>
+    </div>
+    <div class="ph-meta">
+      <span class="mpill">&#9201; ~38 min</span><span class="mpill">6 exercises</span><span class="mpill">Rest 75&ndash;90 sec</span>
+    </div>
+  </div>
+  <div class="warmup"><span>&#128293;</span><span><strong>Warm-up (3 min):</strong> 10&times; leg swings front-back each leg &rarr; 10&times; leg swings side-side each leg &rarr; 10&times; bodyweight hip hinge. Activate the posterior chain before you load it.</span></div>
+
+  <div class="slbl">Main lifts</div>
+  <div class="ex-list">
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">01 &middot; SINGLE DB &mdash; both hands on one dumbbell</div>
+          <div class="ex-name">Conventional Deadlift</div>
+          <div class="ex-tags"><span class="ex-tag chip-c">Glutes</span><span class="ex-tag chip-t">Hamstrings</span><span class="ex-tag chip-g">Quads</span><span class="ex-tag chip-g">Back</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">4 &times; 8&ndash;10 <span>reps</span></div>
+          <div class="load-badge lb-g">1 DB @ 8 kg</div>
+          <div class="plate-note">3 kg + 5 kg each side of ONE DB<br>Both hands grip handle<br>Max single DB load</div>
+        </div>
+      </div>
+      <div class="ex-bot">
+        <div><div class="ex-dl">Different from Tuesday RDL</div><div class="ex-dv">Conventional deadlift starts with hips lower and has more knee bend &mdash; more quad involvement. RDL is a pure hip hinge with straight-ish legs. These are distinct movements, not duplicates.</div></div>
+        <div><div class="ex-dl">Movement</div><div class="ex-dv">DB between feet. Hips lower than RDL position. Back flat. Drive through the floor &mdash; think leg press, not back lift. Stand fully, hips lock out at top with glutes squeezed.</div></div>
+        <div class="ex-cue"><strong>Key cue:</strong> Your back is a rigid lever &mdash; it transmits force, it does not generate it. Legs and hips generate all the force. Brace core hard before each rep. This is the most foundational movement in the entire program.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">02 &middot; SINGLE DB &mdash; both hands on one dumbbell</div>
+          <div class="ex-name">Bulgarian Split Squat</div>
+          <div class="ex-tags"><span class="ex-tag chip-g">Quads</span><span class="ex-tag chip-c">Glutes</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 8 each leg <span>reps</span></div>
+          <div class="load-badge lb-g">1 DB @ 6 kg (goblet)</div>
+          <div class="plate-note">1 kg + 5 kg each side of ONE DB<br>Hold at chest with both hands<br>Week 1: bodyweight only</div>
+        </div>
+      </div>
+      <div class="ex-bot">
+        <div><div class="ex-dl">Setup</div><div class="ex-dv">Rear foot on chair or bed edge. Front foot placed far enough forward that at the bottom, the front shin stays vertical. Hold 6 kg DB at chest in goblet grip.</div></div>
+        <div><div class="ex-dl">Week 1 rule</div><div class="ex-dv">Bodyweight only in week 1 &mdash; learn the balance and depth first. Add the 6 kg DB from week 2. This is the hardest exercise in the program. Expect significant challenge.</div></div>
+        <div class="ex-cue"><strong>Key cue:</strong> Lower straight down, not forward. Front knee tracks over toes. Drive through the front heel exclusively &mdash; the rear leg is just for balance, not propulsion. All reps on one leg before switching.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">03 &middot; SINGLE DB on hips</div>
+          <div class="ex-name">Hip Thrust</div>
+          <div class="ex-tags"><span class="ex-tag chip-c">Glutes &mdash; Primary</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 12&ndash;15 <span>reps</span></div>
+          <div class="load-badge lb-g">1 DB @ 8 kg on hips</div>
+          <div class="plate-note">3 kg + 5 kg each side of ONE DB<br>Rested at hip crease<br>Both hands hold it in place</div>
+        </div>
+      </div>
+      <div class="ex-bot">
+        <div><div class="ex-dl">Setup</div><div class="ex-dv">Upper back on floor or sofa edge. Feet flat, knees bent. Single 8 kg DB resting at hip crease &mdash; both hands hold it in place. This is one DB, both hands on it.</div></div>
+        <div><div class="ex-dl">Movement</div><div class="ex-dv">Drive hips straight up until body is a straight line from knees to shoulders. Squeeze glutes maximally and hold 1 full second at top. Lower slowly. No floor contact between reps.</div></div>
+        <div class="ex-cue"><strong>Key cue:</strong> The 1-second squeeze at the top is the entire point of the exercise &mdash; it is not optional. Push through heels to bias glutes over quads. If you feel it in quads, move feet further from your body.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">04 &middot; RESISTANCE BAND</div>
+          <div class="ex-name">Standing Band Abduction</div>
+          <div class="ex-tags"><span class="ex-tag chip-c">Glute Medius</span><span class="ex-tag chip-mu">Hip Stability</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 15 each leg <span>reps</span></div>
+          <div class="load-badge lb-mu">Band around ankles</div>
+        </div>
+      </div>
+      <div class="ex-bot">
+        <div><div class="ex-dl">Movement</div><div class="ex-dv">Stand near wall for balance. Slight bend in support knee. Kick working leg directly sideways &mdash; not forward or backward. Control the return against band resistance slowly.</div></div>
+        <div><div class="ex-dl">Why it matters</div><div class="ex-dv">Glute medius stabilises the hip during every squat and lunge. Strengthening it prevents knee tracking problems as you add weight over months.</div></div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">05 &middot; SINGLE DB &mdash; held in one hand</div>
+          <div class="ex-name">Standing Calf Raise</div>
+          <div class="ex-tags"><span class="ex-tag chip-g">Calves</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 20 <span>reps</span></div>
+          <div class="load-badge lb-g">1 DB @ 8 kg</div>
+          <div class="plate-note">3 kg + 5 kg each side of ONE DB<br>Held at your side in one hand<br>Free hand on wall for balance only<br>Switch hand each set</div>
+        </div>
+      </div>
+      <div class="ex-bot">
+        <div><div class="ex-dl">Setup</div><div class="ex-dv">Both feet flat, hip-width. Hold 8 kg DB at side in one hand. Touch wall with free hand for balance &mdash; do not lean on it. Switch which hand holds DB each set.</div></div>
+        <div><div class="ex-dl">Movement</div><div class="ex-dv">Rise slowly onto toes, pause 1 full second at top, lower all the way back to flat. The full stretch at the bottom is critical. Do not bounce at the bottom.</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="slbl">Core finisher</div>
+  <div class="ex-list">
+    <div class="ex-card">
+      <div class="ex-top">
+        <div class="ex-left">
+          <div class="ex-num">06 &middot; BODYWEIGHT</div>
+          <div class="ex-name">Dead Bug</div>
+          <div class="ex-tags"><span class="ex-tag chip-mu">Core &middot; Anti-rotation</span></div>
+        </div>
+        <div class="ex-right">
+          <div class="ex-sets">3 &times; 8 each side <span>reps</span></div>
+          <div class="load-badge lb-mu">Bodyweight</div>
+        </div>
+      </div>
+      <div class="ex-bot">
+        <div><div class="ex-dl">Position</div><div class="ex-dv">Lie on back. Arms straight up to ceiling. Knees bent at 90&deg;, shins parallel to floor.</div></div>
+        <div><div class="ex-dl">Movement</div><div class="ex-dv">Simultaneously lower right arm behind head and extend left leg toward floor. Lower back stays flat on floor &mdash; this is the only rule. Shorten the range if back lifts. Return, switch sides.</div></div>
+        <div class="ex-cue"><strong>Key cue:</strong> More effective than crunches. Trains anti-extension and anti-rotation &mdash; the real function of the core. This skill transfers directly to ab wheel rollouts and to spinal safety during deadlifts.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REF -->
+<div class="panel" id="p-ref">
+  <div class="ph">
+    <div class="ph-day cam">Reference</div>
+    <div class="ph-title">Weight Reference</div>
+    <div class="ph-chips"><span class="chip chip-mu">All valid loads with your exact plate stock</span></div>
+  </div>
+
+  <div class="slbl">The two rules that govern all loading</div>
+  <div class="info-card">
+    <div class="info-hdr">DB constraints &mdash; understand before every session</div>
+    <div class="info-body">
+      You have exactly 2 plates of each type (2&times;1 kg, 2&times;2 kg, 2&times;3 kg, 2&times;5 kg). Each DB requires one plate per side to be symmetric. Loading one DB uses up both plates of that denomination.<br><br>
+      <strong>Single DB rule:</strong> Load one DB any combination you like (max 2 types per side). Both hands hold it. Max = 8 kg (3 kg + 5 kg each side).<br><br>
+      <strong>Two DBs equal weight:</strong> Only 2 combinations are physically possible with your plate stock:
+      <div class="two-col">
+        <div class="mini-card">
+          <div class="mini-val" style="color:var(--ts)">1.3 kg each</div>
+          <div class="mini-sub" style="color:var(--tm)">Bare DBs, no plates.<br>2.6 kg total. Warm-up only.</div>
+        </div>
+        <div class="mini-card" style="background:var(--gdim);border-color:rgba(62,207,142,.2)">
+          <div class="mini-val cg">3 kg each</div>
+          <div class="mini-sub" style="color:rgba(62,207,142,.7)">DB1: 3 kg plate each side<br>DB2: 2 kg + 1 kg each side<br>Total 6 kg &#10003;</div>
+        </div>
+      </div>
+      <br>Any other bilateral DB load is impossible with your current plates. Every other exercise in this program uses either a single DB or the curl bar.
+    </div>
+  </div>
+
+  <div class="slbl">Single DB loads &mdash; all valid</div>
+  <div class="info-card">
+    <div class="info-hdr">One dumbbell held with both hands</div>
+    <div class="info-body">
+      <div class="w-row"><span class="w-val">1 kg</span><span class="w-combo">1 kg each side</span><span class="w-tag wt-lo">Light</span></div>
+      <div class="w-row"><span class="w-val">2 kg</span><span class="w-combo">2 kg each side</span><span class="w-tag wt-lo">Light</span></div>
+      <div class="w-row"><span class="w-val">3 kg</span><span class="w-combo">3 kg each side</span><span class="w-tag wt-lo">Light</span></div>
+      <div class="w-row"><span class="w-val">4 kg</span><span class="w-combo">1 kg + 3 kg each side</span><span class="w-tag wt-mid">Medium</span></div>
+      <div class="w-row"><span class="w-val">5 kg</span><span class="w-combo">2 kg + 3 kg each side</span><span class="w-tag wt-mid">Medium</span></div>
+      <div class="w-row"><span class="w-val">6 kg</span><span class="w-combo">1 kg + 5 kg each side</span><span class="w-tag wt-mid">Medium</span></div>
+      <div class="w-row"><span class="w-val">7 kg</span><span class="w-combo">2 kg + 5 kg each side</span><span class="w-tag wt-hi">Heavy</span></div>
+      <div class="w-row"><span class="w-val">8 kg</span><span class="w-combo">3 kg + 5 kg each side &mdash; MAX</span><span class="w-tag wt-max">Max</span></div>
+    </div>
+  </div>
+
+  <div class="slbl">Curl bar loads &mdash; all valid</div>
+  <div class="info-card">
+    <div class="info-hdr">Curl bar &mdash; max 3 plate types per side, 1 of each type</div>
+    <div class="info-body">
+      <div class="w-row"><span class="w-val">2 kg</span><span class="w-combo">1 kg each side</span><span class="w-tag wt-lo">Light</span></div>
+      <div class="w-row"><span class="w-val">4 kg</span><span class="w-combo">2 kg each side</span><span class="w-tag wt-lo">Light</span></div>
+      <div class="w-row"><span class="w-val">6 kg</span><span class="w-combo">3 kg each side</span><span class="w-tag wt-lo">Light</span></div>
+      <div class="w-row"><span class="w-val">8 kg</span><span class="w-combo">1 kg + 3 kg each side</span><span class="w-tag wt-mid">Medium</span></div>
+      <div class="w-row"><span class="w-val">10 kg</span><span class="w-combo">2 kg + 3 kg each side</span><span class="w-tag wt-mid">Medium</span></div>
+      <div class="w-row"><span class="w-val">12 kg</span><span class="w-combo">1 kg + 2 kg + 3 kg each side</span><span class="w-tag wt-mid">Medium</span></div>
+      <div class="w-row"><span class="w-val">14 kg</span><span class="w-combo">2 kg + 5 kg each side</span><span class="w-tag wt-hi">Heavy</span></div>
+      <div class="w-row"><span class="w-val">16 kg</span><span class="w-combo">3 kg + 5 kg each side</span><span class="w-tag wt-hi">Heavy</span></div>
+      <div class="w-row"><span class="w-val">18 kg</span><span class="w-combo">1 kg + 3 kg + 5 kg each side</span><span class="w-tag wt-hi">Heavy</span></div>
+      <div class="w-row"><span class="w-val">20 kg</span><span class="w-combo">2 kg + 3 kg + 5 kg each side &mdash; MAX</span><span class="w-tag wt-max">Max</span></div>
+    </div>
+  </div>
+
+  <div class="slbl">Quick-load guide per exercise</div>
+  <div class="info-card">
+    <div class="info-hdr">Exact plate setup for every exercise in this program</div>
+    <div class="info-body" style="font-size:12px;line-height:2.1">
+      <strong>Floor press (Mon):</strong> Curl bar &mdash; 2 kg + 5 kg each side = 14 kg<br>
+      <strong>Skull crusher (Mon):</strong> Curl bar &mdash; 1 kg + 3 kg each side = 8 kg (reload from floor press)<br>
+      <strong>Seated OHP (Mon):</strong> Curl bar &mdash; 1 kg + 2 kg + 3 kg each side = 12 kg<br>
+      <strong>Lateral raise (Mon):</strong> DB1 = 3 kg plate each side &middot; DB2 = 2 kg + 1 kg each side<br>
+      <strong>Bicep curl (Mon):</strong> Curl bar &mdash; 2 kg + 3 kg each side = 10 kg<br>
+      <strong>Goblet squat (Tue):</strong> Single DB &mdash; 3 kg + 5 kg each side = 8 kg<br>
+      <strong>RDL (Tue):</strong> Same DB as goblet squat = 8 kg (no reload)<br>
+      <strong>Reverse lunge (Tue):</strong> DB1 = 3 kg plate each side &middot; DB2 = 2 kg + 1 kg each side<br>
+      <strong>Step-up (Tue):</strong> Single DB &mdash; 1 kg + 5 kg each side = 6 kg<br>
+      <strong>Glute bridge (Tue):</strong> Single DB &mdash; 3 kg + 5 kg each side = 8 kg (on hips)<br>
+      <strong>Single-arm row (Thu):</strong> Single DB &mdash; 3 kg + 5 kg each side = 8 kg<br>
+      <strong>Upright row (Thu):</strong> Curl bar &mdash; 2 kg + 3 kg each side = 10 kg<br>
+      <strong>Bicep curl (Thu):</strong> Curl bar &mdash; 1 kg + 2 kg + 3 kg each side = 12 kg<br>
+      <strong>Hammer curl (Thu):</strong> Curl bar &mdash; 1 kg + 3 kg each side = 8 kg<br>
+      <strong>Rear delt fly (Thu):</strong> DB1 = 3 kg plate each side &middot; DB2 = 2 kg + 1 kg each side<br>
+      <strong>Deadlift (Fri):</strong> Single DB &mdash; 3 kg + 5 kg each side = 8 kg<br>
+      <strong>Bulgarian split squat (Fri):</strong> Single DB &mdash; 1 kg + 5 kg each side = 6 kg<br>
+      <strong>Hip thrust (Fri):</strong> Single DB &mdash; 3 kg + 5 kg each side = 8 kg (on hips)<br>
+      <strong>Calf raise (Fri):</strong> Single DB &mdash; 3 kg + 5 kg each side = 8 kg (in hand)
+    </div>
+  </div>
+</div>
+
+<!-- PROG -->
+<div class="panel" id="p-prog">
+  <div class="ph">
+    <div class="ph-day cg">Guide</div>
+    <div class="ph-title">Progression Guide</div>
+    <div class="ph-chips"><span class="chip chip-mu">How to get stronger with limited equipment</span></div>
+  </div>
+
+  <div class="slbl">The only rule that drives growth</div>
+  <div class="info-card">
+    <div class="info-hdr">Progressive overload</div>
+    <div class="info-body">
+      Muscle grows when you force it to do more than last time. With limited plates, you have two levers:<br><br>
+      <div class="pstep">
+        <div class="pstep-n">1</div>
+        <div class="pstep-t"><strong>Rep progression first.</strong> Hit all sets at the top of the rep range with 1&ndash;2 reps still in reserve &rarr; add reps next session. Target 10&ndash;12, hit 3&times;12 cleanly &rarr; push to 3&times;14 next week.</div>
+      </div>
+      <div class="pstep">
+        <div class="pstep-n">2</div>
+        <div class="pstep-t"><strong>Then jump weight.</strong> Consistently hitting 15+ reps &rarr; move to next available weight combo. Drop reps back to 10 and repeat the cycle.</div>
+      </div>
+      <div class="pstep">
+        <div class="pstep-n">3</div>
+        <div class="pstep-t"><strong>Track every session.</strong> Exercise &middot; weight &middot; sets &times; reps achieved. Phone note is fine. Without tracking you are guessing &mdash; guessing means stalling within 4 weeks.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slbl">Month-by-month roadmap</div>
+  <div class="info-card">
+    <div class="info-hdr">Month 1 &mdash; Learn the movements</div>
+    <div class="info-body">
+      <strong>Goal:</strong> Master every movement pattern before chasing load.<br>
+      <strong>Weeks 1&ndash;2:</strong> Use prescribed weights. Full range, slow tempo, form first.<br>
+      <strong>Weeks 3&ndash;4:</strong> Push reps toward the top of each target range. You should feel noticeably more coordinated.<br>
+      <strong>Expect:</strong> DOMS in weeks 1&ndash;2 &mdash; normal. Joint aches &mdash; normal adaptation. Sharp pain anywhere &mdash; stop that exercise immediately.
+    </div>
+  </div>
+  <div class="info-card">
+    <div class="info-hdr">Month 2 &mdash; Add load</div>
+    <div class="info-body">
+      <strong>Goal:</strong> Progressive overload on at least one exercise per session per week.<br>
+      <strong>DB movements:</strong> 8 kg goblet squat and RDL will start feeling light &mdash; rep your way to 15 then think about next weight purchase.<br>
+      <strong>Curl bar:</strong> OHP 12 kg &rarr; 16 kg. Upright row 10 kg &rarr; 12 kg. Bicep curls 12 kg &rarr; 14 kg. Floor press 16 kg &rarr; 18 kg.<br>
+      <strong>Ab wheel:</strong> Should be at 10 clean reps, extending range slightly each week.
+    </div>
+  </div>
+  <div class="info-card">
+    <div class="info-hdr">Month 3+ &mdash; Equipment upgrade point</div>
+    <div class="info-body">
+      The 8 kg single DB ceiling arrives on rows, deadlifts, and goblet squats around month 2&ndash;3. At that point:<br><br>
+      <strong>Best buy:</strong> One 15 kg fixed dumbbell &mdash; extends this program 4&ndash;6 months. Under &#8377;1,500 in Nashik.<br>
+      <strong>Or:</strong> A pair of 10 kg plates &mdash; curl bar reaches 30 kg+ for rows and deadlifts.<br><br>
+      Pull-up bar becomes viable around month 3 once pulling strength from rows is genuinely built. Reassess bar stability at that point before using it loaded.
+    </div>
+  </div>
+
+  <div class="alert-r">
+    <strong>Pull-up bar &mdash; skip it for now.</strong> A rotary-fix bar failing mid-rep = collarbone or wrist at best. Your back work (single-arm rows + upright rows) covers the lat and upper back stimulus completely without the risk.<br><br>
+    Safe use now: <strong>Dead hang</strong> &mdash; 3 &times; 15&ndash;30 sec. Builds grip strength and shoulder stability. Step away carefully. Revisit assisted pull-ups at month 3.
+  </div>
+
+  <div class="slbl">Nutrition</div>
+  <div class="info-card">
+    <div class="info-hdr">Daily targets at 70 kg</div>
+    <div class="info-body">
+      <strong>Protein:</strong> 140&ndash;160 g/day minimum. Training is the signal. Protein is the material. Without it, the training produces nothing structurally.<br>
+      <strong>Calories:</strong> 2,200&ndash;2,500 kcal/day &mdash; slight surplus for muscle gain.<br>
+      <strong>Water:</strong> 3&ndash;3.5 L/day<br><br>
+      <strong>Indian sources (protein per 100 g):</strong> Chicken breast 31 g &middot; Paneer 18 g &middot; Soya chunks dry 52 g &middot; Eggs 6 g each &middot; Curd 10 g &middot; Sattu 22 g &middot; Dal cooked 9 g &middot; Moong sprouts 3 g<br><br>
+      <strong>Sample daily structure:</strong> 4 eggs breakfast (24 g) + 150 g chicken lunch (46 g) + 200 g curd afternoon (20 g) + 50 g dry soya chunks snack (26 g) + 150 g paneer dinner (27 g) = ~143 g total.
+    </div>
+  </div>
+
+  <div class="slbl">Recovery</div>
+  <div class="info-card">
+    <div class="info-hdr">Rest days are when growth happens</div>
+    <div class="info-body">
+      Muscle protein synthesis peaks 24&ndash;48 hours after training. Growth happens during rest, not during the session itself.<br><br>
+      <strong>Wednesday:</strong> Full rest. Walk is fine. No training.<br>
+      <strong>Saturday:</strong> Rest or 30-min walk.<br>
+      <strong>Sunday:</strong> Full rest.<br><br>
+      <strong>Sleep:</strong> 7&ndash;8 hours minimum. Growth hormone is released during deep sleep. Chronic 5&ndash;6 hour sleep stalls all progress regardless of how well you train and eat.
+    </div>
+  </div>
+</div>
+
+</div><!-- content -->
+</div><!-- wrap -->
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mob-nav">
+<div class="mob-nav-inner">
+  <button class="mnb active" onclick="go('mon',0)" id="mnb-0">
+    <svg viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-6"/></svg><span>Mon</span>
+  </button>
+  <button class="mnb" onclick="go('tue',1)" id="mnb-1">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg><span>Tue</span>
+  </button>
+  <button class="mnb" onclick="go('thu',2)" id="mnb-2">
+    <svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9z"/></svg><span>Thu</span>
+  </button>
+  <button class="mnb" onclick="go('fri',3)" id="mnb-3">
+    <svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg><span>Fri</span>
+  </button>
+  <button class="mnb" onclick="go('ref',4)" id="mnb-4">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg><span>Ref</span>
+  </button>
+  <button class="mnb" onclick="go('prog',5)" id="mnb-5">
+    <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Guide</span>
+  </button>
+</div>
+</nav>
+
+<script>
+const IDS=['mon','tue','thu','fri','ref','prog'];
+function go(id,idx){
+  IDS.forEach(function(p){document.getElementById('p-'+p).classList.remove('active');});
+  document.getElementById('p-'+id).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(function(b,i){b.classList.toggle('active',i===idx);});
+  for(var i=0;i<6;i++){var m=document.getElementById('mnb-'+i);if(m)m.classList.toggle('active',i===idx);}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
